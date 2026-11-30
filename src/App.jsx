@@ -16,7 +16,7 @@ const EFFECTIVE_DATE = "01/30/2026";
 const PRIVACY_EFFECTIVE_DATE = "November 6, 2026";
 const PRIVACY_EFFECTIVE_DATE_TR = "6 Kasım 2026";
 const STEEL_EFFECTIVE_DATE = "11/06/2026";
-const THICKET_EFFECTIVE_DATE = "09/18/2026";
+const THICKET_EFFECTIVE_DATE = "11/30/2026";
 
 // Trackr Logo - uses image
 const TrackrLogo = ({ className = "w-12 h-12" }) => (
@@ -1397,22 +1397,37 @@ const ThicketPage = () => (
 const ThicketPrivacyPage = () => (
   <LegalPage title="Thicket Privacy Policy" icon={<ShieldCheck size={36} />} date={THICKET_EFFECTIVE_DATE}>
     <p className="text-white font-semibold text-lg">EMKE Seismic Isolation LLC</p>
-    <p>This policy covers the game Thicket: Stealth Escape. It is separate from the Trackr policy because the game collects nothing at all.</p>
+    <p>This policy covers the game Thicket: Stealth Escape. It is separate from the Trackr policy because the game collects far less.</p>
 
-    <div className="space-y-4"><h3 className="text-white text-lg font-bold">What the game collects</h3>
-    <p>Nothing. Thicket does not create an account, does not ask for your name, email or location, and does not contain analytics or advertising software. It does not send anything about you or your play to us or to anyone else.</p></div>
+    <div className="space-y-4"><h3 className="text-white text-lg font-bold">The short version</h3>
+    <p>Thicket has no accounts, no login, and no ads. It does not ask for your name, your email, your contacts, your photos, or your location. It does not use the advertising identifier and it does not track you across other apps or websites.</p></div>
+
+    <div className="space-y-4"><h3 className="text-white text-lg font-bold">What the game records</h3>
+    <p>Starting with version 1.3, the game sends a small set of gameplay events to a server we run, so that we can tell which levels are too hard and whether people keep playing:</p>
+    <ul className="list-disc pl-6 space-y-2">
+      <li>A device identifier the game generates by itself on first launch. It is a random value stored on your device. It is not the Apple advertising identifier, it is not your device serial number, and it cannot be connected to you as a person.</li>
+      <li>Session and gameplay information: when the app was opened, sent to the background or closed, which level was started, whether it was cleared and with how many stars, when a guard caught you, raised the alarm or rang the bell, whether a stash was picked up, which tools you had left at the end of a level, whether the game asked you for a rating, and purchase activity as described under Purchases. The game also reports its own glitches, such as the camera losing sight of the player.</li>
+      <li>Basic device information: app version, platform, device model, operating system version, system language, and country.</li>
+    </ul>
+    <p>That is the whole list. There is nothing else. Versions before 1.3 send nothing.</p></div>
+
+    <div className="space-y-4"><h3 className="text-white text-lg font-bold">What we do with it</h3>
+    <p>We count how many people come back the day after they install, and on which level people stop playing. That is the only use. The data is not sold, not shared with advertisers, and not given to any third party analytics company. There is no advertising network in the game.</p></div>
+
+    <div className="space-y-4"><h3 className="text-white text-lg font-bold">Where it is stored, and for how long</h3>
+    <p>On our own server, hosted on Cloudflare. Nobody outside EMKE Seismic Isolation LLC has access to it. Event data is kept for 24 months and then deleted. Records tied to a device are deleted on request within 30 days.</p></div>
 
     <div className="space-y-4"><h3 className="text-white text-lg font-bold">What stays on your device</h3>
-    <p>Your progress, meaning levels cleared, stars, coins, tools and coats, is stored on your device only, in the app's own storage. Deleting the app deletes it. We cannot see it and cannot restore it for you.</p></div>
+    <p>Your progress, meaning levels cleared, stars, coins, tools and coats, is stored on your device only, in the app's own storage. Deleting the app deletes it. We cannot restore it for you.</p></div>
 
     <div className="space-y-4"><h3 className="text-white text-lg font-bold">Purchases</h3>
-    <p>Purchases are handled entirely by Apple through the App Store. Apple processes the payment and keeps the purchase record. We receive no payment details and no personal information from Apple; the app only learns which items your Apple ID owns so that it can unlock them and restore them on a new device. Apple's own privacy policy applies to that transaction.</p></div>
+    <p>Purchases are handled entirely by Apple. We never see your payment details. We record when a purchase is started, completed or fails, and when purchases are restored. The record holds the product identifier and, for a failure, the reason the store gave. That tells us which items people want and whether the store is working.</p></div>
 
     <div className="space-y-4"><h3 className="text-white text-lg font-bold">Children</h3>
-    <p>The game has no chat, no user generated content, no way to contact another player, and collects no information from anyone.</p></div>
+    <p>The game has no chat, no user generated content, and no way to contact another player.</p></div>
 
-    <div className="space-y-4"><h3 className="text-white text-lg font-bold">Changes</h3>
-    <p>If a future version starts collecting anything, this page will say what and why before that version ships.</p></div>
+    <div className="space-y-4"><h3 className="text-white text-lg font-bold">Your choices</h3>
+    <p>Deleting the app removes the identifier the game generated, and a reinstall creates a new one. If you would like the records associated with your device removed, write to us at {CONTACT_EMAIL} and we will delete them within 30 days.</p></div>
 
     <div className="space-y-4"><h3 className="text-white text-lg font-bold">Contact</h3>
     <p>{CONTACT_EMAIL}</p></div>

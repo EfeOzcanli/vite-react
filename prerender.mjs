@@ -38,7 +38,7 @@ const routes = [
   {
     path: '/thicket/privacy',
     title: 'Thicket Privacy Policy | EMKE',
-    desc: 'Privacy policy for the game Thicket: Stealth Escape by EMKE. The game collects nothing.',
+    desc: 'What Thicket: Stealth Escape records and what it does not. No accounts, no ads, no advertising identifier, no tracking.',
     noindex: true,
   },
   {
