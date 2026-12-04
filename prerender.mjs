@@ -28,7 +28,7 @@ const routes = [
   {
     path: '/bridgepin',
     title: 'Bridgepin: Reverb Sync for Shopify Stores | EMKE',
-    desc: 'Bridgepin is a Shopify app that keeps store stock and Reverb listings matched by SKU, imports Reverb orders into Shopify, and sends tracking back. $39 a month, 14 days free.',
+    desc: 'Bridgepin is a Shopify app that keeps store stock and Reverb listings matched by SKU, so one instrument is never sold twice. $39 a month, 14 days free.',
   },
   {
     path: '/thicket',
@@ -226,19 +226,18 @@ const jsonLd = (route, url) => {
       '@id': url + '#app',
       name: 'Bridgepin: Reverb Sync',
       applicationCategory: 'BusinessApplication',
-      applicationSubCategory: 'Shopify app, marketplace inventory and order sync',
+      applicationSubCategory: 'Shopify app, inventory sync',
       operatingSystem: 'Web (Shopify admin)',
       url,
       image: 'https://www.emke.app/bridgepin-icon.png',
       description:
-        'Bridgepin links Shopify products to Reverb listings by SKU, keeps stock matched in both directions, imports Reverb orders into Shopify, and sends tracking numbers back to Reverb.',
+        'Bridgepin links Shopify products to Reverb listings by SKU, keeps stock matched in both directions, and can keep an optional Shopify record of each completed Reverb sale.',
       publisher: { '@id': ORG_ID },
       author: { '@id': ORG_ID },
       featureList: [
         'Two way stock sync between Shopify and Reverb',
-        'Reverb orders imported as Shopify orders',
-        'Tracking numbers sent back to Reverb',
-        'Reverb draft listings created from Shopify products',
+        'SKU linking between Shopify variants and existing Reverb listings',
+        'Optional Shopify record of each completed Reverb sale',
         'Optional price rule between store price and Reverb price',
         'Sync log with automatic retries',
       ],

@@ -971,8 +971,8 @@ const AppsPage = () => {
               <GameIcon src="/bridgepin-icon.png" alt="Bridgepin" />
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full text-green-500 text-xs font-semibold mb-4"><Timer size={12} />In Shopify App Store review</div>
               <h3 className="text-3xl font-black text-white mb-4">Bridgepin</h3>
-              <p className="text-zinc-500 mb-4">A Shopify app for music gear stores. It keeps your Shopify stock and your Reverb listings matched and brings Reverb orders into Shopify.</p>
-              <div className="flex flex-wrap gap-2 mb-6">{['Shopify app', 'Reverb sync', 'Stock and orders'].map((tag, i) => <span key={i} className="px-3 py-1 bg-white/5 rounded-full text-zinc-400 text-xs">{tag}</span>)}</div>
+              <p className="text-zinc-500 mb-4">A Shopify app for music gear stores. It keeps your Shopify stock and your Reverb listings matched, so one instrument is never sold twice.</p>
+              <div className="flex flex-wrap gap-2 mb-6">{['Shopify app', 'Reverb sync', 'Stock sync'].map((tag, i) => <span key={i} className="px-3 py-1 bg-white/5 rounded-full text-zinc-400 text-xs">{tag}</span>)}</div>
               <Link to="/bridgepin" className="inline-flex items-center gap-2 text-green-500 font-semibold group-hover:gap-4 transition-all">Learn more <ArrowRight size={18} /></Link>
             </div>
           </div></GlowingBorder>

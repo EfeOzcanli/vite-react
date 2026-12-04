@@ -79,7 +79,7 @@ const StockDemo = () => {
       later(() => setS((p) => ({ ...p, reverb: 0, busy: false, log: [...p.log, ['Right away', 'Bridgepin ends the Reverb listing.']] })), 1100);
     } else {
       setS({ shopify: 1, reverb: 0, busy: true, sold: 'reverb', log: [['Now', 'Sold on Reverb. The listing ends by itself.']] });
-      later(() => setS((p) => ({ ...p, shopify: 0, busy: false, log: [...p.log, ['Within five minutes', 'Shopify stock set to 0. The order appears in Shopify.']] })), 1700);
+      later(() => setS((p) => ({ ...p, shopify: 0, busy: false, log: [...p.log, ['Within five minutes', 'Shopify stock set to 0.']] })), 1700);
     }
   };
   const reset = () => { timers.current.forEach(clearTimeout); setS(IDLE); };
@@ -160,7 +160,7 @@ const Hero = () => (
       </h1>
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.75, ease: EASE }}>
         <p className="mt-6 max-w-[46ch] text-[18px] leading-[1.55] text-zinc-100">
-          Sell the same guitar in two places without selling it twice. Bridgepin links your Shopify products to your Reverb listings by SKU and keeps stock, orders, and tracking numbers matched.
+          Sell the same guitar in two places without selling it twice. Bridgepin links your Shopify products to your Reverb listings by SKU and keeps the stock on both sides matched.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
           <PrimaryButton />
@@ -260,19 +260,11 @@ const FEATURES = [
     ],
   },
   {
-    title: 'Reverb drafts from your catalog',
-    proof: <Shot src="/bridgepin/ui-draft.webp" alt="Bridgepin new Reverb draft form filled in from a Shopify product: title, make and model" w="1390" h="326" />,
-    body: [
-      'Pick a Shopify product, choose a condition, and Bridgepin opens a Reverb draft with the title, make, model, photos, description, SKU, and price filled in.',
-      'You publish it on Reverb when it looks right.',
-    ],
-  },
-  {
     title: 'One location, one price rule',
     proof: <Shot src="/bridgepin/ui-settings.webp" alt="Bridgepin settings: choosing the Shopify inventory location that feeds Reverb" w="1390" h="244" />,
     body: [
       'Choose the Shopify location whose quantities feed Reverb. Stock in other locations is left alone.',
-      'If your Reverb price should sit above or below your store price, set a percentage once and drafts and price changes follow it.',
+      'If your Reverb price should sit above or below your store price, set a percentage once and price changes follow it.',
     ],
   },
   {
@@ -280,7 +272,7 @@ const FEATURES = [
     proof: <RetryProof />,
     body: [
       'An update that fails is kept and tried again on every check until it lands. A sale that happens in between is added to it, so nothing is counted twice.',
-      'Every stock change and every order is written to a sync log you can read.',
+      'Every stock change is written to a sync log you can read.',
     ],
   },
 ];
@@ -330,10 +322,10 @@ const Orders = () => {
       <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Rise as="h2" className="text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-white">
-            <span id="bp-orders">One Reverb order</span>
+            <span id="bp-orders">Reverb sales on record, if you want them</span>
           </Rise>
           <Rise as="p" delay={0.08} className="mt-5 text-[17px] leading-[1.6] text-zinc-100">
-            A paid Reverb order arrives in Shopify with the buyer, the address, and the tax, so it ships from the same screen as everything else. An order you already shipped with a Reverb label comes in fulfilled, carrying its tracking number.
+            Buyers pay on Reverb, as they always have. Switch on order records in Settings and each sale Reverb has completed is copied into Shopify with the buyer, the address, and the tax, so it ships from the same screen as everything else. A sale you already shipped with a Reverb label comes in fulfilled, carrying its tracking number.
           </Rise>
           <Rise delay={0.16} className="mt-8 overflow-hidden rounded-lg">
             <img src="/bridgepin/packing.webp" alt="Hands closing a cardboard shipping box on a workbench, a guitar case and a tape gun beside it" width="1536" height="1024" loading="lazy" className="block h-auto w-full" />
@@ -354,7 +346,7 @@ const Orders = () => {
                 {shipped ? 'Undo' : 'Ship it'}
               </button>
             </OrderRow>
-            <p className="mt-2.5 text-[17px] text-zinc-400">Imported. Within five minutes it is a Shopify order. Ship it here to see the last step.</p>
+            <p className="mt-2.5 text-[17px] text-zinc-400">Recorded. Within five minutes the sale is on record in Shopify. Ship it here to see the last step.</p>
           </Rise>
           <Rise delay={0.16}>
             <motion.div animate={{ opacity: shipped ? 1 : 0.6 }} transition={{ duration: 0.4 }}>
@@ -507,7 +499,7 @@ const Pricing = () => (
         <Rise>
           <h3 className="text-[24px] font-semibold text-white">Standard</h3>
           <div className="mt-6 space-y-[22px]">
-            <MenuRow name="Every feature" price="$39 a month" note="Stock sync, order import, drafts, the price rule, and the sync log." />
+            <MenuRow name="Every feature" price="$39 a month" note="Stock sync, optional order records, the price rule, and the sync log." />
             <MenuRow name="First 14 days" price="Free" note="Uninstall inside the trial and Shopify never bills you." />
           </div>
         </Rise>
@@ -532,12 +524,13 @@ const Pricing = () => (
 /* ---------- FAQ: question index, one answer ---------- */
 
 export const BRIDGEPIN_FAQ = [
-  ['Where do I find the Reverb token?', 'In your Reverb account, open My Profile, then API & Integrations, and create a personal access token that can read and write listings and orders. Paste it into Bridgepin once.'],
+  ['Where do I find the Reverb token?', 'In your Reverb account, open My Profile, then API & Integrations, and create a personal access token that can read and write listings and orders. Paste it into Bridgepin once. The order permissions are used only if you switch on order records.'],
   ['How fast does stock move?', 'A change in Shopify is sent to Reverb right away. Reverb has no instant notifications, so Bridgepin checks it every five minutes and writes any sale back to Shopify.'],
   ['What happens to a used piece with a quantity of one?', 'When it sells in your store, stock reaches zero and the Reverb listing ends. When it sells on Reverb, Shopify stock is set to zero on the next check.'],
   ['What if my counts differ when I first link a SKU?', 'Nothing is overwritten. The row shows both numbers and waits until you choose Keep Shopify or Keep Reverb.'],
-  ['Will a Reverb order lower my Shopify stock twice?', 'No. The order is imported without touching inventory. The count changes once, through the stock sync.'],
-  ['I ship some orders with Reverb labels. Is that a problem?', 'No. An order that is already shipped on Reverb comes into Shopify fulfilled, with the Reverb tracking number on it.'],
+  ['Does Bridgepin take payments or replace my checkout?', 'No. Buyers in your store pay through Shopify checkout. Buyers on Reverb pay Reverb. Bridgepin only moves stock counts, and order records if you switch them on.'],
+  ['Will a Reverb sale lower my Shopify stock twice?', 'No. An order record does not touch inventory. The count changes once, through the stock sync.'],
+  ['I ship some orders with Reverb labels. Is that a problem?', 'No. With order records on, a sale that is already shipped on Reverb comes into Shopify fulfilled, with the Reverb tracking number on it.'],
   ['What happens when I uninstall?', 'Your Reverb token, the connection, and the SKU links are deleted. Your Shopify products and your Reverb listings stay exactly as they are.'],
   ['Is Bridgepin made by Reverb?', 'No. Bridgepin is built by EMKE and is independent. It uses the public Reverb API with the token you provide.'],
 ];
